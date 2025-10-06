@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,7 +23,8 @@ export default function Navigation() {
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/academy', label: 'AI Sales Academy' },
-    { to: '/coaching', label: '1:1 Coaching' }
+    { to: '/coaching', label: '1:1 Coaching' },
+    { to: '/resources', label: 'Free Resources' }
   ];
 
   return (
@@ -34,12 +35,7 @@ export default function Navigation() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2 group">
-              <Sparkles className="w-6 h-6 text-[#FF005C] group-hover:rotate-12 transition-transform" />
-              <span className="text-xl font-bold">Liam Shandro</span>
-            </Link>
-
+          <div className="relative flex items-center justify-center">
             <div className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
@@ -67,7 +63,7 @@ export default function Navigation() {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg glass-card hover:bg-white/10 transition-all"
+              className="md:hidden absolute right-0 w-10 h-10 flex items-center justify-center rounded-lg glass-card hover:bg-white/10 transition-all"
               aria-label="Toggle menu"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
